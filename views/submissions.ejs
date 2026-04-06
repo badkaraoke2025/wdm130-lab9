@@ -1,0 +1,51 @@
+
+<%- include('partials/header', { pageTitle: pageTitle, currentPage: currentPage }) %>
+<section class="hero">
+  <span class="badge">Admin only</span>
+  <h1>All Orders</h1>
+  <p>This page lists saved orders and now includes full maintenance actions for updating and deleting records.</p>
+</section>
+
+<section class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Campus</th>
+          <th>Tickets</th>
+          <th>Lunch</th>
+          <th>Subtotal</th>
+          <th>Tax</th>
+          <th>Total</th>
+          <th>Date Submitted</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (submissions.length === 0) { %>
+          <tr><td colspan="10">No submissions saved yet.</td></tr>
+        <% } %>
+        <% submissions.forEach(function(s) { %>
+          <tr>
+            <td><%= s.name %></td>
+            <td><%= s.email %></td>
+            <td><%= s.campus %></td>
+            <td><%= s.tickets %></td>
+            <td><%= s.lunch %></td>
+            <td>$<%= Number(s.subtotal).toFixed(2) %></td>
+            <td>$<%= Number(s.tax).toFixed(2) %></td>
+            <td>$<%= Number(s.total).toFixed(2) %></td>
+            <td><%= new Date(s.createdAt).toLocaleString('en-CA') %></td>
+            <td>
+              <a href="/orders/edit/<%= s._id %>">Update</a> |
+              <a href="/orders/delete/<%= s._id %>" onclick="return confirm('Delete this order?')">Delete</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include('partials/footer') %>

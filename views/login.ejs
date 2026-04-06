@@ -1,0 +1,41 @@
+
+<%- include('partials/header', { pageTitle: pageTitle, currentPage: currentPage }) %>
+
+<section class="hero">
+  <span class="badge">Admin Access</span>
+  <h1>Admin login</h1>
+  <p>Only authenticated admins can access the All Orders page and order maintenance actions.</p>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <% if (error) { %>
+      <div class="errors">
+        <strong>Login failed:</strong>
+        <ul><li><%= error %></li></ul>
+      </div>
+    <% } %>
+
+    <form method="POST" action="/login">
+      <div class="form-grid">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" value="<%= data.username || '' %>" placeholder="admin">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" value="" placeholder="admin123">
+
+        <div></div>
+        <div class="actions">
+          <button class="btn" type="submit">Login</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Lab requirement</h2>
+    <p class="lead">Public users can still place orders. Viewing the All Orders page is restricted to an authenticated admin session.</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

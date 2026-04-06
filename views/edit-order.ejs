@@ -1,0 +1,73 @@
+
+<%- include('partials/header', { pageTitle: pageTitle, currentPage: currentPage }) %>
+<section class="hero">
+  <span class="badge">Lab 9</span>
+  <h1>Edit order</h1>
+  <p>This page reuses the original order form layout and pre-fills the current values from MongoDB.</p>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <% if (errors && errors.length) { %>
+      <div class="errors">
+        <strong>Please fix the following:</strong>
+        <ul>
+          <% errors.forEach(function(error) { %><li><%= error.msg %></li><% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form method="POST" action="/orders/edit/<%= orderId %>">
+      <div class="form-grid">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" value="<%= data.name || '' %>" placeholder="First Last">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" value="<%= data.email || '' %>" placeholder="email@domain.com">
+
+        <label for="phone">Phone</label>
+        <input id="phone" type="text" name="phone" value="<%= data.phone || '' %>" placeholder="123-123-1234">
+
+        <label for="postcode">Post Code</label>
+        <input id="postcode" type="text" name="postcode" value="<%= data.postcode || '' %>" placeholder="A1A 1A1">
+
+        <label>Will you have lunch?</label>
+        <div class="inline">
+          <label><input type="radio" name="lunch" value="yes" <%= data.lunch === 'yes' ? 'checked' : '' %>> Yes</label>
+          <label><input type="radio" name="lunch" value="no" <%= data.lunch === 'no' ? 'checked' : '' %>> No</label>
+        </div>
+
+        <label for="tickets">Number of Tickets</label>
+        <select id="tickets" name="tickets">
+          <option value="">----- Select -----</option>
+          <option value="1" <%= String(data.tickets) === '1' ? 'selected' : '' %>>1</option>
+          <option value="2" <%= String(data.tickets) === '2' ? 'selected' : '' %>>2</option>
+          <option value="3" <%= String(data.tickets) === '3' ? 'selected' : '' %>>3</option>
+          <option value="4" <%= String(data.tickets) === '4' ? 'selected' : '' %>>4</option>
+          <option value="5" <%= String(data.tickets) === '5' ? 'selected' : '' %>>5</option>
+        </select>
+
+        <label for="campus">Which Campus?</label>
+        <select id="campus" name="campus">
+          <option value="">----- Select -----</option>
+          <option value="Doon" <%= data.campus === 'Doon' ? 'selected' : '' %>>Doon</option>
+          <option value="Waterloo" <%= data.campus === 'Waterloo' ? 'selected' : '' %>>Waterloo</option>
+          <option value="Cambridge" <%= data.campus === 'Cambridge' ? 'selected' : '' %>>Cambridge</option>
+        </select>
+
+        <div></div>
+        <div class="note">Save will revalidate the order and recalculate subtotal, tax, and total.</div>
+
+        <div></div>
+        <div class="actions"><button class="btn" type="submit">Save Updated Order</button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Editing notes</h2>
+    <p class="lead">This form is intentionally close to the original order form so the admin sees the same fields and validation rules during maintenance.</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
